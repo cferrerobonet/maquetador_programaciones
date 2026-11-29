@@ -12,6 +12,22 @@ App de escritorio (macOS y Windows, Python 3.13 + PyQt6) que toma una programaci
 - Todo listado nuevo sigue la norma de CarlosFB: buscador, 10 filas por página (5/10/15/20/50), «Limpiar filtros», cabeceras ordenables, pie «Mostrando 1–10 de N» con primera, anterior, cinco números, siguiente y última (los extremos se desactivan), fila nueva resaltada.
 - Leer por rangos (`grep -n`), no releer, no listar `src/` (usar el mapa).
 
+## Modelo de cada tarea
+
+Reparto general en las instrucciones de usuario («Modelo de cada encargo»); aquí, lo propio de las apps (CarlosFB, 2026-11-29). Haiku nunca programa.
+
+| Tarea | Quién | Modelo |
+| --- | --- | --- |
+| Cambio con la causa conocida, riesgo bajo y especificación cerrada | `aplicador` | Sonnet |
+| Cambio que toca esquema o migraciones, seguridad o permisos, despliegue o CI, de riesgo medio o alto, o que deja una decisión de diseño abierta | `aplicador` lanzado con `model: opus` | Opus |
+| Fallo sin causa clara | `experto` | Fable |
+| Función nueva (`ADD`) | plan en la sesión principal; la programa el `aplicador` según el riesgo (filas anteriores) | Opus · Sonnet |
+| Pantalla, formato o patrón nuevo | muestra del `experto`; la extiende el `redactor` o el `aplicador` | Fable → Opus · Sonnet |
+| QA | `mecanico` con las comprobaciones de la zona | Haiku |
+| Revisar el diff si toca permisos, roles, migraciones o varias pantallas | la sesión principal | Opus |
+| Commit de un trabajo ya hecho, fuera del cierre de despliegue | `mecanico` | Haiku |
+| Despliegue | siempre la sesión principal, con el script de la app y su presupuesto de conexiones | — |
+
 ## Mapa
 
 | Qué | Dónde |
