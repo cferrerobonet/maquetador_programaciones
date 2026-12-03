@@ -1,6 +1,6 @@
 # Diseño: Maquetador de programaciones
 
-Hereda por completo la estética de Partes de salida (`../../PARTES DE SALIDA (python)/PARTES DE SALIDA - CÓDIGO FUENTE/DESIGN.md`): tokens verde EPLA y dorado en claro y oscuro, Barlow y Barlow Condensed, tarjetas redondeadas de 12 px y botón principal verde.
+Hereda por completo la estética de Partes de salida (`../../01 ARCHIVADOS (EN FUNCIONAMIENTO)/PARTES DE SALIDA (python)/PARTES DE SALIDA - CÓDIGO FUENTE/DESIGN.md`): tokens verde EPLA y dorado en claro y oscuro, Barlow y Barlow Condensed, tarjetas redondeadas de 12 px y botón principal verde.
 
 - Fuente de verdad del código: `src/maquetador/ui/estilo.py` (tokens `CLARO` y `OSCURO`, hoja de estilos). Todo color sale de `T[...]`.
 - Una sola ventana en tarjetas, en el orden del flujo: referencia → programaciones → destino y acciones. Mínimo 980 × 700.
