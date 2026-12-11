@@ -45,17 +45,24 @@ tiene_palabra() {
 }
 
 # Inicio de una orden: principio de línea, tras ; & | ( { ` $( o dentro de bash -c '…', con prefijos
-# opcionales (sudo, env, VAR=valor, command, exec, nohup, time, nice, timeout N, xargs) y ruta delante.
+# opcionales (sudo, env, VAR=valor, command, exec, nohup, time, nice, timeout N, xargs) y ruta delante
+# (también con espacios escapados: /a\ b/git).
 q="'"
-pre='((sudo|doas)([[:space:]]+-[^[:space:]]+)*[[:space:]]+|env([[:space:]]+-[^[:space:]]+)*[[:space:]]+|(command|exec|nohup|time|nice)[[:space:]]+|timeout[[:space:]]+[^[:space:]]+[[:space:]]+|xargs([[:space:]]+-[^[:space:]]+)*[[:space:]]+|[A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*[[:space:]]+)*'
-ini="(^|[;&|({\`]|\\\$\\(|(^|[[:space:];&|(])(ba|z)?sh[[:space:]]+-l?c[[:space:]]+[\"$q])[[:space:]]*${pre}([^[:space:];&|()\`\"$q]*/)?"
-# git con sus opciones globales (-C "ruta con espacios", -c clave=valor, --no-pager, -P…)
-gopt="([[:space:]]+(-C[[:space:]]+(\"[^\"]*\"|$q[^$q]*$q|[^[:space:]]+)|-c[[:space:]]+[^[:space:]]+|--[a-z-]+(=[^[:space:]]+)?|-[pP]))*"
+# Un argumento de la orden: trozos entre comillas dobles o simples, caracteres escapados con \ (WEB\ PEDIDOS)
+# y caracteres sueltos, en cualquier combinación ("…/02 EPLA"/sub, ~/a\ b/c).
+arg="(\"[^\"]*\"|$q[^$q]*$q|\\\\.|[^[:space:]\"$q\\\\])+"
+pre="((sudo|doas)([[:space:]]+-[^[:space:]]+)*[[:space:]]+|env([[:space:]]+-[^[:space:]]+)*[[:space:]]+|(command|exec|nohup|time|nice)[[:space:]]+|timeout[[:space:]]+[^[:space:]]+[[:space:]]+|xargs([[:space:]]+-[^[:space:]]+)*[[:space:]]+|[A-Za-z_][A-Za-z0-9_]*=${arg}?[[:space:]]+)*"
+ini="(^|[;&|({\`]|\\\$\\(|(^|[[:space:];&|(])(ba|z)?sh[[:space:]]+-l?c[[:space:]]+[\"$q])[[:space:]]*${pre}(([^[:space:];&|()\`\"$q\\\\]|\\\\.)*/)?"
+# git con sus opciones globales (-C "ruta con espacios", -C ruta\ escapada, -c clave=valor, --git-dir RUTA,
+# --work-tree RUTA, --namespace N, --config-env N=V, --opcion=valor, --no-pager, -P…)
+gopt="([[:space:]]+(-C[[:space:]]+${arg}|-c[[:space:]]+${arg}|--(git-dir|work-tree|namespace|config-env)[[:space:]]+${arg}|--[a-z-]+(=${arg})?|-[pP]))*"
 git_="${ini}git${gopt}[[:space:]]+"
 fin='([[:space:]]|$|[;&|)])'
+# Fin de git add: también la comilla que cierra bash -c 'git add -A'
+fin_add="([[:space:]]|\$|[;&|)\"$q])"
 
 # --- Git ---
-if hay "${git_}add([[:space:]][^;&|]*)?[[:space:]](-A|--all|\\.|\\./|:/|-[[:alnum:]]*A[[:alnum:]]*)${fin}"; then
+if hay "${git_}add([[:space:]][^;&|]*)?[[:space:]](-A|--all|\\.|\\./|:/|-[[:alnum:]]*A[[:alnum:]]*)${fin_add}"; then
     bloquear "git add -A/--all/. no se usa: añadir archivos concretos (git add -- ruta1 ruta2…)."
 fi
 if hay "${git_}commit([[:space:]]|$)"; then
