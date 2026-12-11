@@ -1,8 +1,8 @@
 {
-  "version": "2026.12.2",
+  "version": "2026.12.3",
   "instalada": "2026-12-11",
   "md5": {
-    "hooks/guardia_bash.sh": "e34cb51c7def040c600666e6c068dd61",
+    "hooks/guardia_bash.sh": "2250062c9ab664327ac79c29bab963f6",
     "hooks/tras_editar.sh": "553a282aafea25369d63ec86e6293689"
   }
 }
